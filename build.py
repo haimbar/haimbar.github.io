@@ -306,6 +306,12 @@ def fmt_entry(f):
         journal_html = f'In {ed} (Ed.), <em>{booktitle}</em>'
         if pg:  journal_html += f', pp. {pg}'
         if publisher: journal_html += f'. {publisher}.'
+    elif etype == 'book':
+        publisher = clean(f.get('publisher', ''))
+        edition   = clean(f.get('edition', ''))
+        detail    = publisher
+        if edition: detail += f' ({edition} ed.)' if detail else f'{edition} ed.'
+        journal_html = f'<em>{detail}</em>.' if detail else ''
     else:
         journal = clean(f.get('journal', f.get('booktitle', '')))
         detail  = journal
@@ -474,7 +480,7 @@ SOFTWARE = [
         'name':    'RNA_lexis — Probabilistic RNA Sequence Segmentation (Python)',
         'badges':  [('PyPI', 'badge-pypi'), ('GitHub', 'badge-github'), ('Zenodo', 'badge-zenodo')],
         'ver_src': ('pypi', 'RNA-lexis'),
-        'ver_note':'Co-authored with Assaf Bester &middot; Paper (with Amit Felach) accepted at Nucleic Acids Research (in press)',
+        'ver_note':'Co-authored with Assaf Bester &middot; Paper (with Amit Felach) published in Nucleic Acids Research (2026)',
         'desc': (
             'A probabilistic algorithm that uses a non-parametric segmentation logic to detect '
             'meaningful sequences in RNA. Explores RNA data to identify statistically significant '
