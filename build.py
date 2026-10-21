@@ -477,6 +477,22 @@ def fetch_version(source):
 
 SOFTWARE = [
     {
+        'name':    'Tab Tack — Browser Add-on for Saving Annotated Links',
+        'badges':  [('Firefox', 'badge-browser'), ('Chrome/Edge', 'badge-browser'), ('GitHub', 'badge-github')],
+        'ver_src': ('manual', '1.3.1'),
+        'ver_note':'MIT licensed',
+        'desc': (
+            'A small browser extension that saves the current tab\'s title, URL, author/date, '
+            'categories, and your own note to a running markdown file. Saved pages are searchable, '
+            'editable, and synced across machines via the browser\'s own sync storage, with '
+            'JSON/markdown export and import. Collects no data and makes no network requests.'
+        ),
+        'links': [
+            ('Install &amp; user guide', 'tabtack/install.html'),
+            ('GitHub', 'https://github.com/haimbar/tab-tack'),
+        ],
+    },
+    {
         'name':    'RNA_lexis — Probabilistic RNA Sequence Segmentation (Python)',
         'badges':  [('PyPI', 'badge-pypi'), ('GitHub', 'badge-github'), ('Zenodo', 'badge-zenodo')],
         'ver_src': ('pypi', 'RNA-lexis'),
@@ -709,8 +725,8 @@ def build_software():
     )
     sw_description = (
         "Open-source statistical software by Haim Bar: RNA_lexis, runcode (LaTeX reproducible "
-        "science), talk2stat, edgefinder, SEMMS, QREM, betaMix, DVX, R-CMap, and loopmonitor. "
-        "Available on CRAN, PyPI, CTAN, Zenodo, and GitHub."
+        "science), talk2stat, edgefinder, SEMMS, QREM, betaMix, DVX, R-CMap, and loopmonitor, "
+        "plus the Tab Tack browser add-on. Available on CRAN, PyPI, CTAN, Zenodo, and GitHub."
     )
     SW_OUT.write_text(page('Software – Haim Bar, PhD', 'software.html', body, sw_description),
                       encoding='utf-8')
